@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tecnostore.controller.FormularioController"
+      stylesheets="@../css/estilos.css" spacing="12" prefWidth="520">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label fx:id="lblTituloFormulario" text="Registrar Producto Electrónico"
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+    <VBox styleClass="card-panel" spacing="8">
+        <Label text="Datos del Cliente Asociado" style="-fx-font-weight: bold;"/>
+        <HBox spacing="8">
+            <ComboBox fx:id="cmbClienteExistente" promptText="Seleccionar cliente existente..." HBox.hgrow="ALWAYS"/>
+            <Button text="Limpiar para nuevo" onAction="#onLimpiarCliente"/>
+        </HBox>
+        <GridPane hgap="10" vgap="8">
+            <Label text="RUT:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtRut" promptText="12345678-9" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Nombre:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtNombre" promptText="Nombre completo" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+            <Label text="Teléfono:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTelefono" promptText="912345678" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Correo:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtCorreo" promptText="correo@ejemplo.cl" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+        </GridPane>
+    </VBox>
+
+    <VBox styleClass="card-panel" spacing="8">
+        <Label text="Datos Generales del Producto" style="-fx-font-weight: bold;"/>
+        <GridPane hgap="10" vgap="8">
+            <Label text="Código (AAA-0000):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCodigo" promptText="PRD-1042" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Tipo:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cmbTipo" prefWidth="150" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Marca:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtMarca" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Modelo:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtModelo" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Precio Base ($):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtPrecioBase" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Estado:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cmbEstado" prefWidth="150" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+        </GridPane>
+    </VBox>
+
+    <HBox spacing="10">
+        <VBox fx:id="panelComputador" styleClass="card-panel" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Computador" style="-fx-font-weight: bold;"/>
+            <Label text="RAM (GB):"/>
+            <ComboBox fx:id="cmbRam" prefWidth="130"/>
+            <Label text="Formato:"/>
+            <ComboBox fx:id="cmbTipoComputador" prefWidth="130"/>
+        </VBox>
+
+        <VBox fx:id="panelSmartphone" styleClass="card-panel" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Smartphone" style="-fx-font-weight: bold;"/>
+            <Label text="Almacenamiento:"/>
+            <ComboBox fx:id="cmbAlmacenamiento" prefWidth="130"/>
+            <CheckBox fx:id="chk5g" text="Conectividad 5G"/>
+        </VBox>
+
+        <VBox fx:id="panelAccesorio" styleClass="card-panel" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Accesorio" style="-fx-font-weight: bold;"/>
+            <Label text="Conexión:"/>
+            <ComboBox fx:id="cmbConexion" prefWidth="130"/>
+            <Label text="Garantía (0-24 m):"/>
+            <TextField fx:id="txtMesesGarantia" promptText="0"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" styleClass="btn-secondary"/>
+        <Button text="Guardar Producto" onAction="#onGuardar" styleClass="btn-primary"/>
+    </HBox>
+</VBox>

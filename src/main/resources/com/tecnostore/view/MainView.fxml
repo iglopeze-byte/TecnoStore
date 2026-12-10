@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tecnostore.controller.MainController"
+            stylesheets="@../css/estilos.css" prefWidth="920" prefHeight="560">
+    <top>
+        <VBox styleClass="header-bar" spacing="4">
+            <Label text="TECNOSTORE - Gestión de Pedidos Electrónicos" styleClass="header-title"/>
+            <Label text="Control de inventario, clientes y cálculo automático de tarifas" styleClass="header-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar (Código o RUT/Nombre Cliente):" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtBuscar" promptText="Ej: PRD-1001 o 12345678-9" HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nuevo Producto" onAction="#onNuevo" styleClass="btn-primary"/>
+                <Button text="Editar" onAction="#onEditar" styleClass="btn-warning"/>
+                <Button text="Eliminar" onAction="#onEliminar" styleClass="btn-danger"/>
+                <Button text="Ver Póliza" onAction="#onVerPoliza" styleClass="btn-secondary"/>
+            </HBox>
+
+            <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="110"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                    <TableColumn fx:id="colEquipo" text="Marca / Modelo" prefWidth="200"/>
+                    <TableColumn fx:id="colCliente" text="Cliente Asociado" prefWidth="210"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
+                    <TableColumn fx:id="colPrecioFinal" text="Precio Final ($)" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
